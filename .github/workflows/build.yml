@@ -19,7 +19,8 @@ jobs:
       - name: Verify required files
         run: |
           ls -la
-          test -f          test -f ScriptHookVDotNet3.dll
+          [ -f "ScrapyardRestore.cs" ] || { echo "Missing ScrapyardRestore.cs"; exit 1; }
+          [ -f "ScriptHookVDotNet3.dll" ] || { echo "Missing ScriptHookVDotNet3.dll"; exit 1; }
 
       - name: Install Mono compiler
         run: |
